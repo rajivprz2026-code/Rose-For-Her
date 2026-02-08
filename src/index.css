@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 100% 97%;
+    --foreground: 340 30% 20%;
+
+    --card: 20 60% 96%;
+    --card-foreground: 340 30% 20%;
+
+    --popover: 20 100% 97%;
+    --popover-foreground: 340 30% 20%;
+
+    --primary: 340 60% 55%;
+    --primary-foreground: 20 100% 97%;
+
+    --secondary: 340 40% 85%;
+    --secondary-foreground: 340 30% 25%;
+
+    --muted: 340 20% 92%;
+    --muted-foreground: 340 15% 50%;
+
+    --accent: 140 30% 45%;
+    --accent-foreground: 20 100% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 30% 88%;
+    --input: 340 30% 88%;
+    --ring: 340 60% 55%;
+
+    --radius: 1rem;
+
+    --rose-deep: 340 70% 45%;
+    --rose-light: 340 60% 75%;
+    --rose-blush: 340 50% 90%;
+    --cream: 30 80% 95%;
+    --sage: 140 25% 55%;
+    --sage-light: 140 20% 80%;
+    --gold: 40 80% 55%;
+    --petal-pink: 345 80% 80%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .font-heading {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(135deg, hsl(var(--rose-deep)), hsl(var(--primary)), hsl(var(--rose-light)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-rose {
+    background: linear-gradient(135deg, hsl(var(--rose-deep)), hsl(var(--primary)));
+  }
+
+  .bg-gradient-garden {
+    background: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--rose-blush)) 50%, hsl(var(--sage-light)) 100%);
+  }
+
+  .bg-gradient-sky {
+    background: linear-gradient(180deg, hsl(340 50% 95%) 0%, hsl(var(--cream)) 100%);
+  }
+
+  /* Heart loading animation */
+  @keyframes heart-outline {
+    0% {
+      stroke-dashoffset: 1000;
+      fill-opacity: 0;
+    }
+    60% {
+      stroke-dashoffset: 0;
+      fill-opacity: 0;
+    }
+    80% {
+      fill-opacity: 0.5;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      fill-opacity: 1;
+    }
+  }
+
+  @keyframes heart-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  @keyframes heart-glow {
+    0%, 100% { filter: drop-shadow(0 0 20px hsl(340 70% 55% / 0.3)); }
+    50% { filter: drop-shadow(0 0 40px hsl(340 70% 55% / 0.6)); }
+  }
+
+  .heart-draw {
+    stroke-dasharray: 1000;
+    animation: heart-outline 3s ease-in-out forwards;
+  }
+
+  .heart-beat {
+    animation: heart-pulse 1.5s ease-in-out infinite, heart-glow 2s ease-in-out infinite;
+  }
+
+  /* Falling petals */
+  @keyframes petal-fall {
+    0% {
+      transform: translateY(-10vh) rotate(0deg) translateX(0);
+      opacity: 1;
+    }
+    25% {
+      transform: translateY(25vh) rotate(90deg) translateX(30px);
+    }
+    50% {
+      transform: translateY(50vh) rotate(180deg) translateX(-20px);
+    }
+    75% {
+      transform: translateY(75vh) rotate(270deg) translateX(25px);
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg) translateX(-10px);
+      opacity: 0.3;
+    }
+  }
+
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    animation: petal-fall linear infinite;
+  }
+
+  /* Shimmer */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 30%, hsl(var(--gold) / 0.3) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* Sparkle */
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  .sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+}
